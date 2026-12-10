@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Pet Goes Adventuring · 我的桌宠会冒险 — Community & Feedback</title>
+  <style>
+    :root {
+      --bg: #181622;
+      --bg-card: #222030;
+      --bg-soft: #2b283c;
+      --border: #4a4563;
+      --border-hi: #e9b86c;
+      --text: #f3ead8;
+      --muted: #b7afc9;
+      --accent: #f4b860;
+      --accent-ink: #1f1a16;
+      --teal: #8bd3dd;
+      --green: #a6da95;
+      --rose: #ea8c9d;
+      --shadow: 4px 4px 0 #0e0c14;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top right, #28243a 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 64px;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand { display: flex; flex-direction: column; gap: 4px; }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      color: var(--teal);
+      letter-spacing: 0.04em;
+    }
+    h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); letter-spacing: 0.01em; color: var(--text); }
+    .sub { margin: 0; color: var(--muted); font-size: 15px; }
+    .lang-toggle { display: flex; gap: 6px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border: 2px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.08s ease, border-color 0.12s ease;
+    }
+    .btn:hover { transform: translate(-1px, -1px); border-color: var(--teal); }
+    .btn:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 #0e0c14; }
+    .btn.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: #ffd791;
+    }
+    .btn.primary:hover { border-color: #fff2d6; }
+    .btn.teal { border-color: var(--teal); color: var(--teal); }
+    .btn.rose { border-color: var(--rose); color: var(--rose); }
+    .btn.green { border-color: var(--green); color: var(--green); }
+    .btn.active { border-color: var(--accent); color: var(--accent); }
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #1d1b29;
+      border-left: 4px solid var(--teal);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .note strong { color: var(--text); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .mini-card {
+      background: #1d1b29;
+      border: 2px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mini-card h3 { margin: 0; font-size: 15px; color: var(--text); }
+    .mini-card p { margin: 0; font-size: 13px; color: var(--muted); }
+    .prompts { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
+    .prompts li {
+      background: #1d1b29;
+      border: 1px dashed var(--border);
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    .prompts li strong { color: var(--teal); }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 9px 10px;
+      background: #14121d;
+      border: 2px solid var(--border);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--teal); }
+    textarea { min-height: 96px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+    footer a { color: var(--teal); }
+    [data-lang="zh"] .en, [data-lang="en"] .zh { display: none !important; }
+  </style>
+</head>
+<body data-lang="en">
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <span class="badge">v0.5.0 · Windows · Pay-What-You-Want / 随喜捐赠</span>
+        <h1>
+          <span class="en">My Pet Goes Adventuring — Community &amp; Feedback</span>
+          <span class="zh">我的桌宠会冒险 — 社区与意见收集站</span>
+        </h1>
+        <p class="sub">
+          <span class="en">A tiny desktop creature who lives on your taskbar, wanders into pocket worlds, and rides a walking tortoise village.</span>
+          <span class="zh">一只住在任务栏上的小生物：它会自己摸索桌面、开次元洞去冒险，还能在龟背移动村里造小屋、打退巨兽。</span>
+        </p>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language toggle">
+        <button class="btn" id="btnEn" type="button">EN</button>
+        <button class="btn" id="btnZh" type="button">中文</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>
+        <span class="en">🎮 Get the Game on itch.io</span>
+        <span class="zh">🎮 前往 itch.io 下载与支持</span>
+      </h2>
+      <p>
+        <span class="en">Download the portable Windows single-file build for free (or pay what you want to support development). Your existing save data stays safely in <code>AppData</code> whenever you replace the <code>.exe</code>.</span>
+        <span class="zh">游戏目前作为免费 / 随喜捐赠独立小品发布在 itch.io。单文件绿色版直接运行，后续替换新版 <code>.exe</code> 会自动保留本地存档（也可在游戏“设置”里导出/导入完整备份）。</span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://vinz-astudio.itch.io/my-pet-goes-adventuring" target="_blank" rel="noopener">
+          <span class="en">Download on itch.io</span>
+          <span class="zh">前往 itch.io 下载 / 支持</span>
+        </a>
+        <a class="btn teal" href="https://vinz-astudio.itch.io/my-pet-goes-adventuring#comments" target="_blank" rel="noopener">
+          <span class="en">itch.io Comments</span>
+          <span class="zh">itch.io 留言区</span>
+        </a>
+      </div>
+      <div class="note">
+        <span class="en"><strong>Windows SmartScreen note:</strong> Because this is a tiny indie release without a paid code-signing certificate yet, Windows Defender SmartScreen may pop up on first launch. Click <em>More info &rarr; Run anyway</em> to play.</span>
+        <span class="zh"><strong>Windows 安全提示说明：</strong>由于目前是个人独立开发、尚未购买代码签名证书，首次打开可能弹出 Windows SmartScreen 蓝色拦截提示，点击「更多信息 &rarr; 仍要运行」即可。</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span class="en">💬 Discuss, Report Bugs &amp; Shape Future Updates</span>
+        <span class="zh">💬 参与讨论、报 Bug 与共创后续方向</span>
+      </h2>
+      <p>
+        <span class="en">I am building this in the open and testing what players enjoy most. Whether you found a tiny annoyance or want to talk about game-design decisions, pick any channel below:</span>
+        <span class="zh">这款小作品正在公开收集第一手试玩反馈。无论你发现了手感和节奏毛刺、想提新点子，还是单纯想聊聊桌宠的奇遇与制作细节，都可以直接在这里发帖：</span>
+      </p>
+      <div class="grid">
+        <div class="mini-card">
+          <div>
+            <h3><span class="en">Open Discussions</span><span class="zh">玩家讨论区</span></h3>
+            <p><span class="en">Chat about design choices, share screenshots, or tell me what kept your attention.</span><span class="zh">聊游戏设计取舍、晒你的宠物和小屋，或者说说玩下来的真实感受。</span></p>
+          </div>
+          <a class="btn teal" href="https://github.com/vinz-astudio/my-pet-goes-adventuring/discussions" target="_blank" rel="noopener">
+            <span class="en">Go to Discussions</span><span class="zh">进入 Discussions</span>
+          </a>
+        </div>
+        <div class="mini-card">
+          <div>
+            <h3><span class="en">Report a Bug</span><span class="zh">问题反馈 (Bug)</span></h3>
+            <p><span class="en">Found a visual glitch, stuck action, or confusing prompt? Drop a quick report.</span><span class="zh">遇到显示错位、动作卡住、文案奇怪或崩溃，来这里记一笔。</span></p>
+          </div>
+          <a class="btn rose" href="https://github.com/vinz-astudio/my-pet-goes-adventuring/issues/new?template=bug_report.md" target="_blank" rel="noopener">
+            <span class="en">New Bug Report</span><span class="zh">提交 Bug</span>
+          </a>
+        </div>
+        <div class="mini-card">
+          <div>
+            <h3><span class="en">Suggest an Idea</span><span class="zh">提建议 / 新点子</span></h3>
+            <p><span class="en">Got a cozy interaction, furniture, or long-term goal idea? Let's talk!</span><span class="zh">想要新家具、新互动、或者你觉得缺什么长线目标？欢迎畅所欲言。</span></p>
+          </div>
+          <a class="btn green" href="https://github.com/vinz-astudio/my-pet-goes-adventuring/issues/new?template=feature_idea.md" target="_blank" rel="noopener">
+            <span class="en">Share an Idea</span><span class="zh">提交建议</span>
+          </a>
+        </div>
+      </div>
+
+      <h3 style="margin:20px 0 6px;font-size:15px;color:var(--text);">
+        <span class="en">Questions I'd love your honest take on:</span>
+        <span class="zh">现在最想听你聊的 3 个问题：</span>
+      </h3>
+      <ul class="prompts">
+        <li>
+          <span class="en"><strong>1. What do you actually interact with most?</strong> Desktop companionship while working, peeking into portal adventures, decorating houses, or fighting giant monsters?</span>
+          <span class="zh"><strong>1. 你平时最常点的是哪一块？</strong> 桌面挂机摸鱼陪伴、开次元洞看奇遇故事、布置小屋室内，还是龟村打退巨兽？</span>
+        </li>
+        <li>
+          <span class="en"><strong>2. How does the pacing feel now?</strong> Does the pet stay unobtrusive while you work (especially the 3–5h "bring a find" cooldown), or does anything still interrupt too often?</span>
+          <span class="zh"><strong>2. 现在的节奏打扰工作吗？</strong> 改成 3–5 小时最多捡 1 次宝贝给你看之后，摸鱼时的存在感刚不刚好？</span>
+        </li>
+        <li>
+          <span class="en"><strong>3. After raising 3 adults &amp; building the village,</strong> what would make you want to keep coming back weeks later?</span>
+          <span class="zh"><strong>3. 养大 3 只宠物、建完村子之后，</strong> 什么内容最能让你几周后依然愿意点开看看？</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span class="en">✍️ Quick Feedback Composer</span>
+        <span class="zh">✍️ 快速意见生成器（直达 GitHub）</span>
+      </h2>
+      <p>
+        <span class="en">Write your thoughts below and click the button — it opens a pre-filled GitHub post so you don't have to format anything manually.</span>
+        <span class="zh">填好内容点按钮，会自动带着你写好的内容打开 GitHub 提交页（无需自己写格式，直接点 Submit 即可）。</span>
+      </p>
+      <div class="row">
+        <div>
+          <label for="fbType"><span class="en">Type</span><span class="zh">反馈类型</span></label>
+          <select id="fbType">
+            <option value="enhancement">Idea / 玩法与体验建议</option>
+            <option value="bug">Bug / 问题反馈</option>
+            <option value="community">Story / 晒桌宠与感想</option>
+          </select>
+        </div>
+        <div>
+          <label for="fbTitle"><span class="en">Short Summary</span><span class="zh">一句话标题</span></label>
+          <input id="fbTitle" type="text" placeholder="e.g. Wish there was a quick guide on day 1 / 第一天希望能有个轻提示">
+        </div>
+      </div>
+      <label for="fbBody"><span class="en">Details</span><span class="zh">具体想说的话</span></label>
+      <textarea id="fbBody" placeholder="What felt great, what felt confusing, or what would you love next? / 觉得哪里最有意思、哪里容易迷路、或希望后续加什么？"></textarea>
+      <button class="btn primary" id="fbSend" type="button">
+        <span class="en">Open Pre-filled Post on GitHub &rarr;</span>
+        <span class="zh">生成并前往 GitHub 提交 &rarr;</span>
+      </button>
+    </section>
+
+    <footer>
+      <p>
+        My Pet Goes Adventuring · 我的桌宠会冒险 &mdash;
+        <a href="https://vinz-astudio.itch.io/my-pet-goes-adventuring" target="_blank" rel="noopener">itch.io</a> ·
+        <a href="https://github.com/vinz-astudio/my-pet-goes-adventuring/discussions" target="_blank" rel="noopener">GitHub Discussions</a> ·
+        <a href="https://github.com/vinz-astudio/my-pet-goes-adventuring/issues" target="_blank" rel="noopener">GitHub Issues</a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var body = document.body;
+      var btnEn = document.getElementById('btnEn');
+      var btnZh = document.getElementById('btnZh');
+      function setLang(lang) {
+        body.setAttribute('data-lang', lang);
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        btnEn.classList.toggle('active', lang === 'en');
+        btnZh.classList.toggle('active', lang === 'zh');
+        try { localStorage.setItem('mpga.hub.lang', lang); } catch (e) {}
+      }
+      var saved = '';
+      try { saved = localStorage.getItem('mpga.hub.lang') || ''; } catch (e) {}
+      var init = saved || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+      setLang(init);
+      btnEn.addEventListener('click', function () { setLang('en'); });
+      btnZh.addEventListener('click', function () { setLang('zh'); });
+
+      document.getElementById('fbSend').addEventListener('click', function () {
+        var label = document.getElementById('fbType').value;
+        var title = (document.getElementById('fbTitle').value || '').trim() || 'Player feedback (v0.5.0)';
+        var detail = (document.getElementById('fbBody').value || '').trim() || '(Write details here / 请在这里补充细节)';
+        var fullBody = detail + '\n\n---\n- Game Version: v0.5.0\n- Submitted via: GitHub Pages Community Hub';
+        var url = 'https://github.com/vinz-astudio/my-pet-goes-adventuring/issues/new'
+          + '?labels=' + encodeURIComponent(label)
+          + '&title=' + encodeURIComponent(title)
+          + '&body=' + encodeURIComponent(fullBody);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
+</body>
+</html>
