@@ -3,66 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>My Pet Goes Adventuring · 我的桌宠会冒险 — Community & Feedback</title>
+  <title>My Pet Goes Adventuring · 我的桌宠会冒险 — Community Forum</title>
   <style>
     :root {
-      --bg: #181622;
-      --bg-card: #222030;
-      --bg-soft: #2b283c;
-      --border: #4a4563;
-      --border-hi: #e9b86c;
-      --text: #f3ead8;
-      --muted: #b7afc9;
+      --bg: #171521;
+      --bg-card: #211f2f;
+      --bg-soft: #2a273b;
+      --bg-hover: #302c44;
+      --border: #484361;
+      --text: #f4ebd9;
+      --muted: #b6aec8;
       --accent: #f4b860;
-      --accent-ink: #1f1a16;
+      --accent-ink: #1e1915;
       --teal: #8bd3dd;
       --green: #a6da95;
       --rose: #ea8c9d;
-      --shadow: 4px 4px 0 #0e0c14;
+      --shadow: 3px 3px 0 #0d0b13;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: radial-gradient(circle at top right, #28243a 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top right, #28233a 0%, var(--bg) 55%);
       color: var(--text);
       line-height: 1.6;
-      padding: 24px 16px 64px;
+      padding: 20px 16px 64px;
     }
-    .wrap { max-width: 880px; margin: 0 auto; }
-    header {
+    a { color: var(--teal); }
+    .wrap { max-width: 940px; margin: 0 auto; }
+
+    /* Header */
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
-    .brand { display: flex; flex-direction: column; gap: 4px; }
+    .brand { display: flex; flex-direction: column; gap: 3px; }
     .badge {
       display: inline-block;
       width: fit-content;
       font-size: 12px;
       font-weight: 700;
-      padding: 2px 10px;
+      padding: 2px 9px;
       background: var(--bg-soft);
       border: 2px solid var(--border);
       color: var(--teal);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
-    h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); letter-spacing: 0.01em; color: var(--text); }
-    .sub { margin: 0; color: var(--muted); font-size: 15px; }
-    .lang-toggle { display: flex; gap: 6px; }
+    h1 { margin: 0; font-size: clamp(21px, 3.5vw, 30px); line-height: 1.25; }
+    .sub { margin: 0; color: var(--muted); font-size: 14px; }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border: 2px solid var(--border);
       background: var(--bg-soft);
       color: var(--text);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -70,69 +75,251 @@
       transition: transform 0.08s ease, border-color 0.12s ease;
     }
     .btn:hover { transform: translate(-1px, -1px); border-color: var(--teal); }
-    .btn:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 #0e0c14; }
-    .btn.primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: #ffd791;
-    }
+    .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #0d0b13; }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: #ffd791; }
     .btn.primary:hover { border-color: #fff2d6; }
     .btn.teal { border-color: var(--teal); color: var(--teal); }
-    .btn.rose { border-color: var(--rose); color: var(--rose); }
-    .btn.green { border-color: var(--green); color: var(--green); }
     .btn.active { border-color: var(--accent); color: var(--accent); }
-    .card {
+    .btn.sm { padding: 5px 10px; font-size: 12px; }
+
+    /* Compact info bar */
+    .infobar {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .infobar strong { color: var(--text); }
+    .infobar-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Forum Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
+      padding: 7px 12px;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab:hover { border-color: var(--teal); color: var(--text); }
+    .tab.active {
+      background: var(--bg-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 0 6px;
+      background: #14121d;
+      border-radius: 99px;
+      color: var(--muted);
+    }
+    .search-sort { display: flex; gap: 8px; flex: 1 1 260px; justify-content: flex-end; }
+    .search-sort input {
+      flex: 1;
+      max-width: 240px;
+      min-width: 130px;
+      padding: 7px 10px;
+      background: #14121d;
+      border: 2px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .search-sort select {
+      padding: 7px 9px;
+      background: #14121d;
+      border: 2px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .search-sort input:focus, .search-sort select:focus { outline: none; border-color: var(--teal); }
+
+    /* Forum Thread List */
+    .board {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .thread-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 15px 18px;
+      border-bottom: 1px solid #312d45;
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+    .thread-row:last-child { border-bottom: none; }
+    .thread-row:hover { background: var(--bg-hover); }
+    .thread-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1px solid currentColor;
+      letter-spacing: 0.02em;
+    }
+    .pill.community { color: var(--teal); background: rgba(139, 211, 221, 0.1); }
+    .pill.enhancement { color: var(--green); background: rgba(166, 218, 149, 0.1); }
+    .pill.bug { color: var(--rose); background: rgba(234, 140, 157, 0.1); }
+    .thread-title { margin: 0; font-size: 16px; font-weight: 700; color: var(--text); }
+    .thread-preview {
+      margin: 4px 0 8px;
+      font-size: 13px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .thread-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .replies-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 58px;
+      padding: 6px 8px;
+      background: #181623;
+      border: 1px solid var(--border);
+      align-self: center;
+    }
+    .replies-num { font-size: 16px; font-weight: 700; color: var(--accent); line-height: 1.2; }
+    .replies-lbl { font-size: 11px; color: var(--muted); }
+
+    /* Detail View */
+    .detail-card {
       background: var(--bg-card);
       border: 2px solid var(--border);
       box-shadow: var(--shadow);
       padding: 20px;
-      margin-bottom: 20px;
     }
-    .card h2 {
-      margin: 0 0 10px;
-      font-size: 19px;
-      color: var(--accent);
+    .detail-nav {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #35304a;
+    }
+    .detail-title { margin: 8px 0 10px; font-size: clamp(19px, 3vw, 24px); line-height: 1.3; }
+    .post-body {
+      background: #191724;
+      border: 1px solid #35304a;
+      padding: 15px 16px;
+      margin-top: 12px;
+      font-size: 14px;
+      word-break: break-word;
+    }
+    .post-body img { max-width: 100%; height: auto; border: 2px solid var(--border); margin: 8px 0; display: block; }
+    .post-body h3, .post-body h4 { margin: 12px 0 6px; color: var(--accent); }
+    .post-body hr { border: none; border-top: 1px dashed var(--border); margin: 14px 0; }
+    .post-body code { background: #2b273d; padding: 1px 5px; font-size: 13px; }
+    .replies-section { margin-top: 22px; }
+    .replies-section h3 { margin: 0 0 12px; font-size: 16px; color: var(--teal); }
+    .reply-item {
+      background: #191724;
+      border: 1px solid var(--border);
+      padding: 13px 15px;
+      margin-bottom: 10px;
+    }
+    .reply-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
       gap: 8px;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    .note {
-      margin-top: 14px;
-      padding: 10px 12px;
-      background: #1d1b29;
-      border-left: 4px solid var(--teal);
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
+      margin-bottom: 8px;
     }
-    .note strong { color: var(--text); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .mini-card {
-      background: #1d1b29;
-      border: 2px solid var(--border);
-      padding: 14px;
+    .floor { color: var(--accent); font-weight: 700; }
+    .reply-actions {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
     }
-    .mini-card h3 { margin: 0; font-size: 15px; color: var(--text); }
-    .mini-card p { margin: 0; font-size: 13px; color: var(--muted); }
-    .prompts { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
-    .prompts li {
-      background: #1d1b29;
-      border: 1px dashed var(--border);
-      padding: 10px 12px;
+    .hint { font-size: 12px; color: var(--muted); }
+
+    /* Empty / Error state */
+    .state-box {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
       font-size: 14px;
     }
-    .prompts li strong { color: var(--teal); }
-    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-    select, input[type="text"], textarea {
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 16, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+      box-shadow: 6px 6px 0 #0a0810;
+      padding: 20px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .modal-head h2 { margin: 0; font-size: 18px; color: var(--accent); }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+    .modal input, .modal select, .modal textarea {
       width: 100%;
       padding: 9px 10px;
       background: #14121d;
@@ -140,192 +327,467 @@
       color: var(--text);
       font: inherit;
       font-size: 14px;
-      margin-bottom: 12px;
     }
-    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--teal); }
-    textarea { min-height: 96px; resize: vertical; }
-    .row { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
-    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
-    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
-    footer a { color: var(--teal); }
+    .modal textarea { min-height: 115px; resize: vertical; }
+    .modal input:focus, .modal select:focus, .modal textarea:focus { outline: none; border-color: var(--teal); }
+    .modal-foot {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 26px; }
+    .hidden { display: none !important; }
     [data-lang="zh"] .en, [data-lang="en"] .zh { display: none !important; }
   </style>
 </head>
 <body data-lang="en">
   <main class="wrap">
-    <header>
+    <header class="topbar">
       <div class="brand">
-        <span class="badge">v0.5.0 · Windows · Pay-What-You-Want / 随喜捐赠</span>
+        <span class="badge">v0.5.0 · Windows · Free / 随喜捐赠</span>
         <h1>
-          <span class="en">My Pet Goes Adventuring — Community &amp; Feedback</span>
-          <span class="zh">我的桌宠会冒险 — 社区与意见收集站</span>
+          <span class="en">My Pet Goes Adventuring — Player Forum</span>
+          <span class="zh">我的桌宠会冒险 — 玩家讨论与反馈论坛</span>
         </h1>
         <p class="sub">
-          <span class="en">A tiny desktop creature who lives on your taskbar, wanders into pocket worlds, and rides a walking tortoise village.</span>
-          <span class="zh">一只住在任务栏上的小生物：它会自己摸索桌面、开次元洞去冒险，还能在龟背移动村里造小屋、打退巨兽。</span>
+          <span class="en">Chat about game design, share your pet &amp; house screenshots, or report bugs right here.</span>
+          <span class="zh">在这里直接看帖、聊制作细节、晒桌宠和小屋，或者反馈遇到的 Bug 与建议。</span>
         </p>
       </div>
-      <div class="lang-toggle" role="group" aria-label="Language toggle">
-        <button class="btn" id="btnEn" type="button">EN</button>
-        <button class="btn" id="btnZh" type="button">中文</button>
+      <div class="top-actions">
+        <button class="btn sm" id="btnEn" type="button">EN</button>
+        <button class="btn sm" id="btnZh" type="button">中文</button>
+        <a class="btn teal" href="https://vinz-astudio.itch.io/my-pet-goes-adventuring" target="_blank" rel="noopener">
+          <span class="en">Download (itch.io)</span>
+          <span class="zh">下载游戏 (itch.io)</span>
+        </a>
+        <button class="btn primary" id="openNewTopic" type="button">
+          <span class="en">+ New Topic</span>
+          <span class="zh">+ 发新帖</span>
+        </button>
       </div>
     </header>
 
-    <section class="card">
-      <h2>
-        <span class="en">🎮 Get the Game on itch.io</span>
-        <span class="zh">🎮 前往 itch.io 下载与支持</span>
-      </h2>
-      <p>
-        <span class="en">Download the portable Windows single-file build for free (or pay what you want to support development). Your existing save data stays safely in <code>AppData</code> whenever you replace the <code>.exe</code>.</span>
-        <span class="zh">游戏目前作为免费 / 随喜捐赠独立小品发布在 itch.io。单文件绿色版直接运行，后续替换新版 <code>.exe</code> 会自动保留本地存档（也可在游戏“设置”里导出/导入完整备份）。</span>
-      </p>
-      <div class="hero-actions">
-        <a class="btn primary" href="https://vinz-astudio.itch.io/my-pet-goes-adventuring" target="_blank" rel="noopener">
-          <span class="en">Download on itch.io</span>
-          <span class="zh">前往 itch.io 下载 / 支持</span>
-        </a>
-        <a class="btn teal" href="https://vinz-astudio.itch.io/my-pet-goes-adventuring#comments" target="_blank" rel="noopener">
-          <span class="en">itch.io Comments</span>
-          <span class="zh">itch.io 留言区</span>
-        </a>
+    <section class="infobar">
+      <div>
+        <span class="en"><strong>Windows SmartScreen tip:</strong> Click <em>More info &rarr; Run anyway</em> on first launch. Updating <code>.exe</code> preserves your save!</span>
+        <span class="zh"><strong>Windows 安全提示：</strong>首次运行若弹出蓝色拦截窗口，点「更多信息 &rarr; 仍要运行」即可，替换新版会自动保留存档。</span>
       </div>
-      <div class="note">
-        <span class="en"><strong>Windows SmartScreen note:</strong> Because this is a tiny indie release without a paid code-signing certificate yet, Windows Defender SmartScreen may pop up on first launch. Click <em>More info &rarr; Run anyway</em> to play.</span>
-        <span class="zh"><strong>Windows 安全提示说明：</strong>由于目前是个人独立开发、尚未购买代码签名证书，首次打开可能弹出 Windows SmartScreen 蓝色拦截提示，点击「更多信息 &rarr; 仍要运行」即可。</span>
+      <div class="infobar-links">
+        <a class="btn sm" href="https://vinz-astudio.itch.io/my-pet-goes-adventuring#comments" target="_blank" rel="noopener">
+          <span class="en">itch.io Comments (No GitHub needed)</span>
+          <span class="zh">itch.io 留言区（无需 GitHub）</span>
+        </a>
+        <a class="btn sm" href="https://github.com/vinz-astudio/my-pet-goes-adventuring/discussions" target="_blank" rel="noopener">
+          <span class="en">Discussions</span>
+          <span class="zh">自由水楼</span>
+        </a>
       </div>
     </section>
 
-    <section class="card">
-      <h2>
-        <span class="en">💬 Discuss, Report Bugs &amp; Shape Future Updates</span>
-        <span class="zh">💬 参与讨论、报 Bug 与共创后续方向</span>
-      </h2>
-      <p>
-        <span class="en">I am building this in the open and testing what players enjoy most. Whether you found a tiny annoyance or want to talk about game-design decisions, pick any channel below:</span>
-        <span class="zh">这款小作品正在公开收集第一手试玩反馈。无论你发现了手感和节奏毛刺、想提新点子，还是单纯想聊聊桌宠的奇遇与制作细节，都可以直接在这里发帖：</span>
-      </p>
-      <div class="grid">
-        <div class="mini-card">
-          <div>
-            <h3><span class="en">Open Discussions</span><span class="zh">玩家讨论区</span></h3>
-            <p><span class="en">Chat about design choices, share screenshots, or tell me what kept your attention.</span><span class="zh">聊游戏设计取舍、晒你的宠物和小屋，或者说说玩下来的真实感受。</span></p>
-          </div>
-          <a class="btn teal" href="https://github.com/vinz-astudio/my-pet-goes-adventuring/discussions" target="_blank" rel="noopener">
-            <span class="en">Go to Discussions</span><span class="zh">进入 Discussions</span>
-          </a>
+    <!-- Forum List View -->
+    <section id="forumView">
+      <div class="controls">
+        <div class="tabs" id="catTabs">
+          <button class="tab active" data-cat="all" type="button">
+            <span class="en">All Topics</span><span class="zh">全部话题</span>
+            <span class="tab-count" id="cnt-all">0</span>
+          </button>
+          <button class="tab" data-cat="community" type="button">
+            <span class="en">🐾 Stories &amp; Showcase</span><span class="zh">🐾 晒桌宠与奇遇</span>
+            <span class="tab-count" id="cnt-community">0</span>
+          </button>
+          <button class="tab" data-cat="enhancement" type="button">
+            <span class="en">💡 Ideas &amp; Pacing</span><span class="zh">💡 玩法与节奏建议</span>
+            <span class="tab-count" id="cnt-enhancement">0</span>
+          </button>
+          <button class="tab" data-cat="bug" type="button">
+            <span class="en">🐛 Bug Reports</span><span class="zh">🐛 问题与 Bug</span>
+            <span class="tab-count" id="cnt-bug">0</span>
+          </button>
         </div>
-        <div class="mini-card">
-          <div>
-            <h3><span class="en">Report a Bug</span><span class="zh">问题反馈 (Bug)</span></h3>
-            <p><span class="en">Found a visual glitch, stuck action, or confusing prompt? Drop a quick report.</span><span class="zh">遇到显示错位、动作卡住、文案奇怪或崩溃，来这里记一笔。</span></p>
-          </div>
-          <a class="btn rose" href="https://github.com/vinz-astudio/my-pet-goes-adventuring/issues/new?template=bug_report.md" target="_blank" rel="noopener">
-            <span class="en">New Bug Report</span><span class="zh">提交 Bug</span>
-          </a>
-        </div>
-        <div class="mini-card">
-          <div>
-            <h3><span class="en">Suggest an Idea</span><span class="zh">提建议 / 新点子</span></h3>
-            <p><span class="en">Got a cozy interaction, furniture, or long-term goal idea? Let's talk!</span><span class="zh">想要新家具、新互动、或者你觉得缺什么长线目标？欢迎畅所欲言。</span></p>
-          </div>
-          <a class="btn green" href="https://github.com/vinz-astudio/my-pet-goes-adventuring/issues/new?template=feature_idea.md" target="_blank" rel="noopener">
-            <span class="en">Share an Idea</span><span class="zh">提交建议</span>
-          </a>
-        </div>
-      </div>
-
-      <h3 style="margin:20px 0 6px;font-size:15px;color:var(--text);">
-        <span class="en">Questions I'd love your honest take on:</span>
-        <span class="zh">现在最想听你聊的 3 个问题：</span>
-      </h3>
-      <ul class="prompts">
-        <li>
-          <span class="en"><strong>1. What do you actually interact with most?</strong> Desktop companionship while working, peeking into portal adventures, decorating houses, or fighting giant monsters?</span>
-          <span class="zh"><strong>1. 你平时最常点的是哪一块？</strong> 桌面挂机摸鱼陪伴、开次元洞看奇遇故事、布置小屋室内，还是龟村打退巨兽？</span>
-        </li>
-        <li>
-          <span class="en"><strong>2. How does the pacing feel now?</strong> Does the pet stay unobtrusive while you work (especially the 3–5h "bring a find" cooldown), or does anything still interrupt too often?</span>
-          <span class="zh"><strong>2. 现在的节奏打扰工作吗？</strong> 改成 3–5 小时最多捡 1 次宝贝给你看之后，摸鱼时的存在感刚不刚好？</span>
-        </li>
-        <li>
-          <span class="en"><strong>3. After raising 3 adults &amp; building the village,</strong> what would make you want to keep coming back weeks later?</span>
-          <span class="zh"><strong>3. 养大 3 只宠物、建完村子之后，</strong> 什么内容最能让你几周后依然愿意点开看看？</span>
-        </li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>
-        <span class="en">✍️ Quick Feedback Composer</span>
-        <span class="zh">✍️ 快速意见生成器（直达 GitHub）</span>
-      </h2>
-      <p>
-        <span class="en">Write your thoughts below and click the button — it opens a pre-filled GitHub post so you don't have to format anything manually.</span>
-        <span class="zh">填好内容点按钮，会自动带着你写好的内容打开 GitHub 提交页（无需自己写格式，直接点 Submit 即可）。</span>
-      </p>
-      <div class="row">
-        <div>
-          <label for="fbType"><span class="en">Type</span><span class="zh">反馈类型</span></label>
-          <select id="fbType">
-            <option value="enhancement">Idea / 玩法与体验建议</option>
-            <option value="bug">Bug / 问题反馈</option>
-            <option value="community">Story / 晒桌宠与感想</option>
+        <div class="search-sort">
+          <input id="searchBox" type="search" placeholder="Search topics / 搜索帖子…">
+          <select id="sortBox" aria-label="Sort topics">
+            <option value="updated">Latest Activity / 最新动态</option>
+            <option value="newest">Newest / 最新发布</option>
+            <option value="replies">Most Replies / 最多回复</option>
           </select>
         </div>
-        <div>
-          <label for="fbTitle"><span class="en">Short Summary</span><span class="zh">一句话标题</span></label>
-          <input id="fbTitle" type="text" placeholder="e.g. Wish there was a quick guide on day 1 / 第一天希望能有个轻提示">
+      </div>
+
+      <div class="board" id="threadList">
+        <div class="state-box">
+          <span class="en">Loading forum topics…</span>
+          <span class="zh">正在加载论坛帖子…</span>
         </div>
       </div>
-      <label for="fbBody"><span class="en">Details</span><span class="zh">具体想说的话</span></label>
-      <textarea id="fbBody" placeholder="What felt great, what felt confusing, or what would you love next? / 觉得哪里最有意思、哪里容易迷路、或希望后续加什么？"></textarea>
-      <button class="btn primary" id="fbSend" type="button">
-        <span class="en">Open Pre-filled Post on GitHub &rarr;</span>
-        <span class="zh">生成并前往 GitHub 提交 &rarr;</span>
-      </button>
+    </section>
+
+    <!-- Thread Detail View -->
+    <section id="detailView" class="hidden">
+      <div class="detail-card" id="detailCard"></div>
     </section>
 
     <footer>
-      <p>
-        My Pet Goes Adventuring · 我的桌宠会冒险 &mdash;
-        <a href="https://vinz-astudio.itch.io/my-pet-goes-adventuring" target="_blank" rel="noopener">itch.io</a> ·
-        <a href="https://github.com/vinz-astudio/my-pet-goes-adventuring/discussions" target="_blank" rel="noopener">GitHub Discussions</a> ·
-        <a href="https://github.com/vinz-astudio/my-pet-goes-adventuring/issues" target="_blank" rel="noopener">GitHub Issues</a>
-      </p>
+      <span class="en">Community Board powered by static GitHub Pages &bull; No tracking cookies &bull; </span>
+      <span class="zh">基于静态 GitHub Pages 驱动的玩家论坛 &bull; </span>
+      <a href="https://vinz-astudio.itch.io/my-pet-goes-adventuring" target="_blank" rel="noopener">itch.io</a>
     </footer>
   </main>
 
+  <!-- New Topic Modal -->
+  <div class="modal-backdrop hidden" id="newModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle">
+          <span class="en">Create a New Forum Topic</span>
+          <span class="zh">发布新话题</span>
+        </h2>
+        <button class="btn sm" id="closeNewModal" type="button">&times;</button>
+      </div>
+      <label for="newCat">
+        <span class="en">Board Category</span>
+        <span class="zh">选择板块</span>
+      </label>
+      <select id="newCat">
+        <option value="community">🐾 Stories &amp; Showcase / 晒桌宠与奇遇交流</option>
+        <option value="enhancement">💡 Ideas &amp; Pacing / 玩法建议与设计讨论</option>
+        <option value="bug">🐛 Bug Report / 问题与异常反馈</option>
+      </select>
+
+      <label for="newTitle">
+        <span class="en">Topic Title</span>
+        <span class="zh">帖子标题</span>
+      </label>
+      <input id="newTitle" type="text" placeholder="e.g. My tortoise village layout / 分享一下我的龟村布置">
+
+      <label for="newBody">
+        <span class="en">Message (You can also drag screenshots after the post form opens)</span>
+        <span class="zh">正文内容（点发布后会跳转到确认页，还能直接往里拖截图）</span>
+      </label>
+      <textarea id="newBody" placeholder="Write your thoughts, story, or bug details… / 写下你的感想、故事或遇到的情况…"></textarea>
+
+      <div class="modal-foot">
+        <span class="hint">
+          <span class="en">No GitHub account? <a href="https://vinz-astudio.itch.io/my-pet-goes-adventuring#comments" target="_blank" rel="noopener">Leave a quick comment on itch.io</a>.</span>
+          <span class="zh">没有 GitHub 账号？<a href="https://vinz-astudio.itch.io/my-pet-goes-adventuring#comments" target="_blank" rel="noopener">直接去 itch.io 留言</a> 也可以！</span>
+        </span>
+        <button class="btn primary" id="submitTopic" type="button">
+          <span class="en">Continue to Post &rarr;</span>
+          <span class="zh">下一步并发布 &rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
-      var body = document.body;
+      var OWNER = 'vinz-astudio';
+      var REPO = 'my-pet-goes-adventuring';
+      var API_ISSUES = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/issues?state=open&per_page=50';
+      var ITCH_COMMENTS = 'https://vinz-astudio.itch.io/my-pet-goes-adventuring#comments';
+
+      var bodyEl = document.body;
       var btnEn = document.getElementById('btnEn');
       var btnZh = document.getElementById('btnZh');
+      var forumView = document.getElementById('forumView');
+      var detailView = document.getElementById('detailView');
+      var detailCard = document.getElementById('detailCard');
+      var threadList = document.getElementById('threadList');
+      var searchBox = document.getElementById('searchBox');
+      var sortBox = document.getElementById('sortBox');
+      var newModal = document.getElementById('newModal');
+
+      var curLang = 'en';
+      var curCat = 'all';
+      var allThreads = [];
+      var loadError = '';
+
+      function tr(en, zh) { return curLang === 'zh' ? zh : en; }
+
       function setLang(lang) {
-        body.setAttribute('data-lang', lang);
-        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-        btnEn.classList.toggle('active', lang === 'en');
-        btnZh.classList.toggle('active', lang === 'zh');
-        try { localStorage.setItem('mpga.hub.lang', lang); } catch (e) {}
+        curLang = lang === 'zh' ? 'zh' : 'en';
+        bodyEl.setAttribute('data-lang', curLang);
+        document.documentElement.lang = curLang === 'zh' ? 'zh-CN' : 'en';
+        btnEn.classList.toggle('active', curLang === 'en');
+        btnZh.classList.toggle('active', curLang === 'zh');
+        try { localStorage.setItem('mpga.hub.lang', curLang); } catch (e) {}
+        renderBoard();
+        if (!detailView.classList.contains('hidden')) {
+          var m = location.hash.match(/^#topic-(\d+)$/);
+          if (m) openThread(Number(m[1]), true);
+        }
       }
-      var saved = '';
-      try { saved = localStorage.getItem('mpga.hub.lang') || ''; } catch (e) {}
-      var init = saved || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
-      setLang(init);
+
+      var savedLang = '';
+      try { savedLang = localStorage.getItem('mpga.hub.lang') || ''; } catch (e) {}
+      setLang(savedLang || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en'));
       btnEn.addEventListener('click', function () { setLang('en'); });
       btnZh.addEventListener('click', function () { setLang('zh'); });
 
-      document.getElementById('fbSend').addEventListener('click', function () {
-        var label = document.getElementById('fbType').value;
-        var title = (document.getElementById('fbTitle').value || '').trim() || 'Player feedback (v0.5.0)';
-        var detail = (document.getElementById('fbBody').value || '').trim() || '(Write details here / 请在这里补充细节)';
-        var fullBody = detail + '\n\n---\n- Game Version: v0.5.0\n- Submitted via: GitHub Pages Community Hub';
-        var url = 'https://github.com/vinz-astudio/my-pet-goes-adventuring/issues/new'
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function catOf(issue) {
+        var labels = (issue.labels || []).map(function (l) { return l.name; });
+        if (labels.indexOf('bug') >= 0) return 'bug';
+        if (labels.indexOf('enhancement') >= 0) return 'enhancement';
+        return 'community';
+      }
+
+      function catLabel(cat) {
+        if (cat === 'bug') return tr('🐛 Bug', '🐛 问题反馈');
+        if (cat === 'enhancement') return tr('💡 Idea', '💡 玩法建议');
+        return tr('🐾 Story', '🐾 桌宠交流');
+      }
+
+      function relTime(iso) {
+        var sec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+        if (sec < 60) return tr('just now', '刚刚');
+        if (sec < 3600) return tr(Math.floor(sec / 60) + 'm ago', Math.floor(sec / 60) + ' 分钟前');
+        if (sec < 86400) return tr(Math.floor(sec / 3600) + 'h ago', Math.floor(sec / 3600) + ' 小时前');
+        var d = Math.floor(sec / 86400);
+        if (d < 30) return tr(d + 'd ago', d + ' 天前');
+        return iso.slice(0, 10);
+      }
+
+      function plainPreview(md) {
+        return String(md || '')
+          .replace(/!\[[^\]]*\]\([^)]+\)/g, '[image]')
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+          .replace(/[#>*`_\-]{1,}/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function formatRichText(raw) {
+        var s = esc(raw || '');
+        s = s.replace(/!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)/g, '<img alt="$1" src="$2" loading="lazy">');
+        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+        s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        s = s.replace(/^###\s+(.+)$/gm, '<h4>$1</h4>');
+        s = s.replace(/^---$/gm, '<hr>');
+        s = s.replace(/\r?\n/g, '<br>');
+        return s;
+      }
+
+      function updateCounts() {
+        var counts = { all: allThreads.length, community: 0, enhancement: 0, bug: 0 };
+        allThreads.forEach(function (t) { counts[catOf(t)] += 1; });
+        document.getElementById('cnt-all').textContent = counts.all;
+        document.getElementById('cnt-community').textContent = counts.community;
+        document.getElementById('cnt-enhancement').textContent = counts.enhancement;
+        document.getElementById('cnt-bug').textContent = counts.bug;
+      }
+
+      function renderBoard() {
+        updateCounts();
+        if (loadError) {
+          threadList.innerHTML =
+            '<div class="state-box">' +
+            '<p>' + esc(loadError) + '</p>' +
+            '<p><button class="btn sm" id="retryBtn" type="button">' + tr('Retry', '重试加载') + '</button> ' +
+            '<a class="btn sm teal" href="' + ITCH_COMMENTS + '" target="_blank" rel="noopener">' + tr('Visit itch.io Comments', '前往 itch.io 留言区') + '</a></p>' +
+            '</div>';
+          var rb = document.getElementById('retryBtn');
+          if (rb) rb.addEventListener('click', fetchThreads);
+          return;
+        }
+        var q = (searchBox.value || '').trim().toLowerCase();
+        var sort = sortBox.value;
+        var list = allThreads.filter(function (t) {
+          if (curCat !== 'all' && catOf(t) !== curCat) return false;
+          if (!q) return true;
+          return (t.title || '').toLowerCase().indexOf(q) >= 0 || (t.body || '').toLowerCase().indexOf(q) >= 0;
+        }).slice();
+
+        list.sort(function (a, b) {
+          if (sort === 'replies') return (b.comments || 0) - (a.comments || 0) || b.number - a.number;
+          if (sort === 'newest') return new Date(b.created_at) - new Date(a.created_at);
+          return new Date(b.updated_at) - new Date(a.updated_at);
+        });
+
+        if (!list.length) {
+          threadList.innerHTML =
+            '<div class="state-box">' +
+            '<p>' + tr('No matching topics yet — be the first to start one!', '还没有匹配的帖子，点右上角「发新帖」抢先聊聊吧！') + '</p>' +
+            '</div>';
+          return;
+        }
+
+        threadList.innerHTML = list.map(function (t) {
+          var cat = catOf(t);
+          var author = t.user ? t.user.login : 'player';
+          var avatar = t.user ? t.user.avatar_url : '';
+          return '<article class="thread-row" data-num="' + t.number + '" tabindex="0">' +
+            '<div>' +
+              '<div class="thread-top">' +
+                '<span class="pill ' + cat + '">' + catLabel(cat) + '</span>' +
+                '<h3 class="thread-title">' + esc(t.title) + '</h3>' +
+              '</div>' +
+              '<p class="thread-preview">' + esc(plainPreview(t.body)) + '</p>' +
+              '<div class="thread-meta">' +
+                (avatar ? '<img class="avatar" src="' + esc(avatar) + '" alt="">' : '') +
+                '<span>' + esc(author) + '</span>' +
+                '<span>&bull; ' + relTime(t.updated_at) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="replies-box">' +
+              '<span class="replies-num">' + (t.comments || 0) + '</span>' +
+              '<span class="replies-lbl">' + tr('replies', '回复') + '</span>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function showBoardView() {
+        detailView.classList.add('hidden');
+        forumView.classList.remove('hidden');
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      }
+
+      function openThread(num, keepHash) {
+        var t = allThreads.find(function (x) { return x.number === num; });
+        if (!t) { showBoardView(); return; }
+        if (!keepHash) location.hash = '#topic-' + num;
+        forumView.classList.add('hidden');
+        detailView.classList.remove('hidden');
+
+        var cat = catOf(t);
+        var author = t.user ? t.user.login : 'player';
+        var avatar = t.user ? t.user.avatar_url : '';
+        var replyUrl = t.html_url + '#issuecomment-new';
+
+        detailCard.innerHTML =
+          '<div class="detail-nav">' +
+            '<button class="btn sm" id="backForum" type="button">' + tr('← Back to Forum', '← 返回帖子列表') + '</button>' +
+            '<a class="btn sm primary" href="' + esc(replyUrl) + '" target="_blank" rel="noopener">' + tr('Write a Reply →', '写回复 →') + '</a>' +
+          '</div>' +
+          '<span class="pill ' + cat + '">' + catLabel(cat) + '</span>' +
+          '<h2 class="detail-title">' + esc(t.title) + '</h2>' +
+          '<div class="thread-meta">' +
+            (avatar ? '<img class="avatar" src="' + esc(avatar) + '" alt="">' : '') +
+            '<strong>' + esc(author) + '</strong>' +
+            '<span>&bull; ' + tr('Posted', '发布于') + ' ' + relTime(t.created_at) + '</span>' +
+          '</div>' +
+          '<div class="post-body">' + formatRichText(t.body || tr('(No details)', '（无正文）')) + '</div>' +
+          '<div class="replies-section">' +
+            '<h3>' + tr('Replies', '楼层回复') + ' (' + (t.comments || 0) + ')</h3>' +
+            '<div id="repliesBody"><p class="hint">' + tr('Loading replies…', '正在加载回复…') + '</p></div>' +
+          '</div>' +
+          '<div class="reply-actions">' +
+            '<a class="btn primary" href="' + esc(replyUrl) + '" target="_blank" rel="noopener">' + tr('Post a Reply on GitHub →', '登录 GitHub 写回复 →') + '</a>' +
+            '<a class="btn teal" href="' + ITCH_COMMENTS + '" target="_blank" rel="noopener">' + tr('Comment on itch.io (No GitHub needed)', '去 itch.io 留言（无需 GitHub）') + '</a>' +
+          '</div>';
+
+        document.getElementById('backForum').addEventListener('click', showBoardView);
+
+        fetch(t.comments_url, { headers: { Accept: 'application/vnd.github+json' } })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (comments) {
+            var box = document.getElementById('repliesBody');
+            if (!box) return;
+            if (!comments.length) {
+              box.innerHTML = '<p class="hint">' + tr('No replies yet — join the conversation!', '还没有人回帖，快来抢沙发！') + '</p>';
+              return;
+            }
+            box.innerHTML = comments.map(function (c, idx) {
+              var cAuthor = c.user ? c.user.login : 'player';
+              var cAvatar = c.user ? c.user.avatar_url : '';
+              return '<div class="reply-item">' +
+                '<div class="reply-head">' +
+                  '<span>' + (cAvatar ? '<img class="avatar" src="' + esc(cAvatar) + '" alt=""> ' : '') + '<strong>' + esc(cAuthor) + '</strong> &bull; ' + relTime(c.created_at) + '</span>' +
+                  '<span class="floor">#' + (idx + 1) + '</span>' +
+                '</div>' +
+                '<div class="post-body" style="margin-top:0;border:none;padding:0;background:transparent;">' + formatRichText(c.body) + '</div>' +
+              '</div>';
+            }).join('');
+          })
+          .catch(function () {
+            var box = document.getElementById('repliesBody');
+            if (box) box.innerHTML = '<p class="hint">' + tr('Could not load replies right now.', '暂时没拉取到回复，可以直接点下方按钮查看。') + '</p>';
+          });
+      }
+
+      function fetchThreads() {
+        loadError = '';
+        threadList.innerHTML = '<div class="state-box">' + tr('Loading forum topics…', '正在加载论坛帖子…') + '</div>';
+        fetch(API_ISSUES, { headers: { Accept: 'application/vnd.github+json' } })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (data) {
+            allThreads = Array.isArray(data) ? data.filter(function (x) { return !x.pull_request; }) : [];
+            renderBoard();
+            var m = location.hash.match(/^#topic-(\d+)$/);
+            if (m) openThread(Number(m[1]), true);
+          })
+          .catch(function (err) {
+            loadError = tr(
+              'Could not load forum topics right now (' + err.message + ').',
+              '暂时无法加载帖子列表（' + err.message + '），请稍后重试或前往 itch.io 留言区。'
+            );
+            renderBoard();
+          });
+      }
+
+      document.getElementById('catTabs').addEventListener('click', function (ev) {
+        var btn = ev.target.closest('button[data-cat]');
+        if (!btn) return;
+        curCat = btn.getAttribute('data-cat');
+        document.querySelectorAll('#catTabs .tab').forEach(function (el) {
+          el.classList.toggle('active', el === btn);
+        });
+        renderBoard();
+      });
+      searchBox.addEventListener('input', renderBoard);
+      sortBox.addEventListener('change', renderBoard);
+      threadList.addEventListener('click', function (ev) {
+        var row = ev.target.closest('.thread-row[data-num]');
+        if (row) openThread(Number(row.getAttribute('data-num')));
+      });
+      threadList.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Enter') return;
+        var row = ev.target.closest('.thread-row[data-num]');
+        if (row) openThread(Number(row.getAttribute('data-num')));
+      });
+      window.addEventListener('hashchange', function () {
+        var m = location.hash.match(/^#topic-(\d+)$/);
+        if (m) openThread(Number(m[1]), true);
+        else showBoardView();
+      });
+
+      document.getElementById('openNewTopic').addEventListener('click', function () {
+        newModal.classList.remove('hidden');
+        document.getElementById('newTitle').focus();
+      });
+      document.getElementById('closeNewModal').addEventListener('click', function () {
+        newModal.classList.add('hidden');
+      });
+      newModal.addEventListener('click', function (ev) {
+        if (ev.target === newModal) newModal.classList.add('hidden');
+      });
+      document.getElementById('submitTopic').addEventListener('click', function () {
+        var label = document.getElementById('newCat').value;
+        var title = (document.getElementById('newTitle').value || '').trim() || tr('Thoughts on v0.5.0', 'v0.5.0 试玩交流');
+        var msg = (document.getElementById('newBody').value || '').trim() || tr('(Write here)', '（在这里补充想说的内容）');
+        var body = msg + '\n\n---\n- Version: v0.5.0';
+        var url = 'https://github.com/' + OWNER + '/' + REPO + '/issues/new'
           + '?labels=' + encodeURIComponent(label)
           + '&title=' + encodeURIComponent(title)
-          + '&body=' + encodeURIComponent(fullBody);
+          + '&body=' + encodeURIComponent(body);
+        newModal.classList.add('hidden');
         window.open(url, '_blank', 'noopener,noreferrer');
       });
+
+      fetchThreads();
     })();
   </script>
 </body>
